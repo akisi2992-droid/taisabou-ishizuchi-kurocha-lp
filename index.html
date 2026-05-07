@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>石鎚黒茶 | 體茶房 TAISABOU</title>
+    <meta
+      name="description"
+      content="體茶房 TAISABOUの石鎚黒茶。20g 1000円。発酵茶を毎日の一杯に。Stripe決済対応予定。"
+    >
+    <style>
+      :root {
+        --ink: #241810;
+        --muted: #6b5b4d;
+        --paper: #f8f4ea;
+        --surface: #fffdf8;
+        --leaf: #526f45;
+        --leaf-dark: #2f4931;
+        --tea: #8f5734;
+        --line: #ded3c1;
+        --gold: #b58b54;
+        --shadow: 0 22px 58px rgba(36, 24, 16, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family:
+          "Yu Mincho", "Hiragino Mincho ProN", "Yu Gothic", Meiryo, serif;
+        line-height: 1.75;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .topbar {
+        position: fixed;
+        z-index: 20;
+        top: 0;
+        left: 0;
+        right: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(36, 24, 16, 0.58);
+        backdrop-filter: blur(12px);
+        color: white;
+      }
+
+      .topbar__inner {
+        width: min(1120px, calc(100% - 32px));
+        min-height: 64px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        text-decoration: none;
+        font-weight: 800;
+      }
+
+      .brand img {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: white;
+        object-fit: contain;
+      }
+
+      .brand span {
+        white-space: nowrap;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 0.92rem;
+      }
+
+      .nav a {
+        text-decoration: none;
+        opacity: 0.9;
+      }
+
+      .hero {
+        min-height: 92svh;
+        display: grid;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background:
+          linear-gradient(
+            90deg,
+            rgba(24, 18, 13, 0.86) 0%,
+            rgba(36, 24, 16, 0.74) 46%,
+            rgba(36, 24, 16, 0.24) 100%
+          ),
+          url("./assets/ishizuchi-kurocha-package.jpg") center / cover;
+      }
+
+      .hero__inner {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 124px 0 72px;
+        color: white;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 18px;
+        font-size: 0.92rem;
+        font-weight: 800;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 36px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 760px;
+        font-size: clamp(3rem, 7.2vw, 6.4rem);
+        line-height: 1.02;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        max-width: 620px;
+        margin: 24px 0 0;
+        font-size: clamp(1.02rem, 2vw, 1.3rem);
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 11px 20px;
+        border-radius: 6px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        font-family: "Yu Gothic", Meiryo, sans-serif;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .button--primary {
+        background: white;
+        color: var(--ink);
+      }
+
+      .button--dark {
+        background: var(--leaf-dark);
+        color: white;
+      }
+
+      .button--secondary {
+        color: white;
+        border-color: rgba(255, 255, 255, 0.55);
+      }
+
+      .band {
+        padding: 76px 0;
+      }
+
+      .band--surface {
+        background: var(--surface);
+      }
+
+      .wrap {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+        gap: 46px;
+        align-items: center;
+      }
+
+      .product-photo {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+      }
+
+      .section-title {
+        margin: 0 0 16px;
+        font-size: clamp(1.9rem, 4vw, 3.3rem);
+        line-height: 1.16;
+        letter-spacing: 0;
+      }
+
+      .section-copy {
+        max-width: 740px;
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .logo-mark {
+        width: min(190px, 52vw);
+        margin-bottom: 22px;
+      }
+
+      .details {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-top: 34px;
+      }
+
+      .detail,
+      .product,
+      .step,
+      .note {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 22px;
+      }
+
+      .detail h3,
+      .product h3,
+      .step h3,
+      .note h3 {
+        margin: 0 0 8px;
+        font-family: "Yu Gothic", Meiryo, sans-serif;
+        font-size: 1.03rem;
+        letter-spacing: 0;
+      }
+
+      .detail p,
+      .product p,
+      .step p,
+      .note p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 18px;
+        margin-top: 34px;
+      }
+
+      .price {
+        display: block;
+        margin-top: 16px;
+        color: var(--tea);
+        font-family: "Yu Gothic", Meiryo, sans-serif;
+        font-size: 1.7rem;
+        font-weight: 900;
+      }
+
+      .badge {
+        display: inline-flex;
+        margin-bottom: 16px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #efe3cf;
+        color: var(--tea);
+        font-family: "Yu Gothic", Meiryo, sans-serif;
+        font-size: 0.82rem;
+        font-weight: 800;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 34px;
+      }
+
+      .step__num {
+        display: inline-grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        margin-bottom: 14px;
+        border-radius: 50%;
+        background: var(--leaf);
+        color: white;
+        font-family: "Yu Gothic", Meiryo, sans-serif;
+        font-weight: 900;
+      }
+
+      .purchase {
+        background: var(--leaf-dark);
+        color: white;
+        padding: 72px 0;
+      }
+
+      .purchase__box {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 26px;
+        align-items: center;
+      }
+
+      .purchase h2 {
+        margin: 0;
+        font-size: clamp(1.9rem, 4vw, 3.1rem);
+        line-height: 1.16;
+      }
+
+      .purchase p {
+        max-width: 680px;
+        margin: 12px 0 0;
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .small {
+        margin-top: 14px;
+        font-family: "Yu Gothic", Meiryo, sans-serif;
+        font-size: 0.86rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      footer {
+        padding: 32px 0;
+        color: var(--muted);
+        font-family: "Yu Gothic", Meiryo, sans-serif;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 900px) {
+        .nav {
+          display: none;
+        }
+
+        .hero {
+          min-height: 88svh;
+          background-position: center;
+        }
+
+        .hero__inner {
+          padding-top: 110px;
+        }
+
+        .split,
+        .product-grid,
+        .details,
+        .steps,
+        .purchase__box {
+          grid-template-columns: 1fr;
+        }
+
+        .purchase__box .button,
+        .hero__actions .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#top" aria-label="體茶房 TAISABOU">
+          <img src="./assets/taisabou-logo.png" alt="">
+          <span>體茶房 TAISABOU</span>
+        </a>
+        <nav class="nav" aria-label="ページ内ナビゲーション">
+          <a href="#about">石鎚黒茶</a>
+          <a href="#product">商品</a>
+          <a href="#buy">購入</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero__inner">
+          <p class="eyebrow">體茶房 TAISABOU</p>
+          <h1>体と心を、整える一杯。</h1>
+          <p class="lead">
+            石鎚黒茶 20g 1000円。発酵によって生まれる、やさしい味わい。
+            毎日の食後や、ほっと一息つきたい時間に。
+          </p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#buy">Stripeで購入する</a>
+            <a class="button button--secondary" href="#about">商品を見る</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--surface" id="about">
+        <div class="wrap split">
+          <div>
+            <img class="logo-mark" src="./assets/taisabou-logo.png" alt="體茶房 TAISABOU ロゴ">
+            <h2 class="section-title">石鎚黒茶を、暮らしの中へ。</h2>
+            <p class="section-copy">
+              テレビで見て気になっていた方、健康を意識し始めた方、
+              発酵のある暮らしを試してみたい方へ。
+              體茶房 TAISABOUでは、石鎚黒茶を20gからお届けしています。
+            </p>
+            <div class="details">
+              <div class="detail">
+                <h3>20gから</h3>
+                <p>初めての方でも試しやすい内容量です。</p>
+              </div>
+              <div class="detail">
+                <h3>発酵茶</h3>
+                <p>日々の食事や休憩時間に取り入れやすいお茶です。</p>
+              </div>
+              <div class="detail">
+                <h3>今後の展開</h3>
+                <p>1年熟成、2年熟成などの展開も予定しています。</p>
+              </div>
+            </div>
+          </div>
+          <img
+            class="product-photo"
+            src="./assets/ishizuchi-kurocha-package.jpg"
+            alt="石鎚黒茶のパッケージ写真"
+          >
+        </div>
+      </section>
+
+      <section class="band" id="product">
+        <div class="wrap">
+          <h2 class="section-title">商品</h2>
+          <p class="section-copy">
+            現在のオンライン販売対象は、石鎚黒茶 20gです。
+            酵素玄米を含む発酵セットは、イベント販売を中心に扱っています。
+          </p>
+          <div class="product-grid">
+            <article class="product">
+              <span class="badge">オンライン購入</span>
+              <h3>石鎚黒茶</h3>
+              <p>
+                まずは20gから。食後や休憩時間に、発酵茶のやさしい味わいをお試しください。
+              </p>
+              <span class="price">20g / 1000円</span>
+            </article>
+            <article class="product">
+              <span class="badge">イベント販売</span>
+              <h3>発酵セット</h3>
+              <p>
+                石鎚黒茶と酵素玄米を合わせた、イベント限定のセットです。
+                出店時に数量限定で販売しています。
+              </p>
+              <span class="price">イベント限定</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--surface">
+        <div class="wrap">
+          <h2 class="section-title">購入の流れ</h2>
+          <p class="section-copy">
+            Stripe決済リンクを使い、カード決済や対応する決済方法で購入できる形にします。
+            この試作ページでは、Stripe Payment Linkを発行後に購入ボタンへ設定します。
+          </p>
+          <div class="steps">
+            <div class="step">
+              <span class="step__num">1</span>
+              <h3>商品を確認</h3>
+              <p>石鎚黒茶 20g / 1000円を確認します。</p>
+            </div>
+            <div class="step">
+              <span class="step__num">2</span>
+              <h3>Stripeで決済</h3>
+              <p>購入ボタンからStripeの決済ページへ進みます。</p>
+            </div>
+            <div class="step">
+              <span class="step__num">3</span>
+              <h3>注文確認</h3>
+              <p>決済完了後、注文内容を確認します。</p>
+            </div>
+            <div class="step">
+              <span class="step__num">4</span>
+              <h3>お届け/お渡し</h3>
+              <p>配送またはお渡し方法を運用ルールに沿って対応します。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="purchase" id="buy">
+        <div class="wrap purchase__box">
+          <div>
+            <h2>石鎚黒茶を購入する</h2>
+            <p>
+              石鎚黒茶 20g / 1000円。Stripe決済リンクを設定すると、このボタンから購入できます。
+            </p>
+            <div class="small">
+              本番公開前に、送料、配送方法、特定商取引法に基づく表記、返品条件を整えてください。
+            </div>
+          </div>
+          <a
+            class="button button--primary"
+            href="STRIPE_PAYMENT_LINK_HERE"
+            data-payment-placeholder="true"
+          >
+            Stripeで購入する
+          </a>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap">
+          <div class="note">
+            <h3>販売準備メモ</h3>
+            <p>
+              このLPは試作版です。Stripe Payment Linksで「石鎚黒茶 20g / 1000円」の決済リンクを作成し、
+              `STRIPE_PAYMENT_LINK_HERE` を本番URLに差し替えると、購入導線として使えます。
+              Stripe公式ドキュメントでは、Payment Linksはコードなしで作成し、WebサイトやSNSで共有できる決済リンクとして案内されています。
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">© 體茶房 TAISABOU. 石鎚黒茶 landing page draft.</div>
+    </footer>
+
+    <script>
+      document.querySelectorAll("[data-payment-placeholder]").forEach((link) => {
+        link.addEventListener("click", (event) => {
+          if (link.getAttribute("href") === "STRIPE_PAYMENT_LINK_HERE") {
+            event.preventDefault();
+            alert("Stripe Payment Linkを発行後、このボタンのURLを差し替えてください。");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
